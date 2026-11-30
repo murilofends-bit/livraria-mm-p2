@@ -1,0 +1,16 @@
+<h3 class="titulo">Reenvio de senha</h3>
+
+<div class="alert alert-success" *ngIf="sucesso">{{mensagem}} <a href="login">Ir para o login</a></div>
+<div class="alert alert-danger" *ngIf="mensagem && !sucesso">{{mensagem}}</div>
+
+<!-- P2: (submit) só acontece se o e-mail estiver certo; aí pede a senha temporária para a API -->
+<!-- NOVO: a classe was-validated só entra depois de clicar no botão -->
+<form class="janela" [class.was-validated]="validado" (submit)="$event.preventDefault(); enviar(txtEmail.value)">
+    <p>Informe o e-mail do seu cadastro para gerar uma senha temporária.</p>
+    <label class="form-label">email:</label>
+    <input type="email" id="txtEmail" #txtEmail class="form-control" placeholder="digite seu email" required>
+    <div class="invalid-feedback">Informe um e-mail válido!</div>
+    <br>
+    <button class="btn btn-success w-50" (click)="validado = true">Enviar</button>
+    <a href="login" class="btn btn-secondary">Voltar</a>
+</form>

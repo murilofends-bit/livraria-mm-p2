@@ -1,0 +1,9 @@
+<div class="row">
+    <div class="col-9">
+        <!-- NOVO (fora do material): #txtBusca guarda o campo para ler o texto digitado -->
+        <input type="text" #txtBusca class="form-control" placeholder="Busca">
+    </div>
+    <div class="col-3">
+        <button class="btn btn-success w-100" (click)="buscar(txtBusca.value)">ok</button>
+    </div>
+</div>

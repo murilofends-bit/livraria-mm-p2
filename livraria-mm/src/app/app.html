@@ -1,0 +1,34 @@
+<!-- topo: logo, busca e usuário -->
+<header>
+  <div class="row">
+    <div class="col-3">
+      <a href="vitrine"><img src="logotipo.jpg" id="logotipo" alt="Livraria M&M"></a>
+    </div>
+    <div class="col-6">
+      <app-barrabusca></app-barrabusca>
+    </div>
+    <div class="col-3 text-end">
+      <a href="login"><img src="usuario.png" id="usuario" alt="Entrar ou cadastrar"></a>
+    </div>
+  </div>
+</header>
+
+<!-- menu -->
+<nav id="menu" class="btn-group w-100">
+  <a href="vitrine" class="btn btn-outline-light">Livros</a>
+  <a href="cesta" class="btn btn-outline-light">Cesta <span *ngIf="quantidade > 0">({{quantidade}})</span></a>
+  <!-- P2: depois do login mostra o nome do cliente e o botão Sair -->
+  <a href="login" class="btn btn-outline-light" *ngIf="nome == ''">Entrar</a>
+  <a href="cadastro" class="btn btn-outline-light" *ngIf="nome == ''">Cadastro</a>
+  <span class="btn btn-outline-light disabled" *ngIf="nome != ''">Olá, {{nome}}</span>
+  <button class="btn btn-outline-light" *ngIf="nome != ''" (click)="sair()">Sair</button>
+</nav>
+
+<div id="conteudo">
+  <router-outlet />
+</div>
+
+<footer class="text-end">
+  <p>Livraria M&M | (11) 4002-8922</p>
+  <p>Projeto P1 - Programação Web - Fatec Ipiranga</p>
+</footer>

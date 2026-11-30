@@ -1,0 +1,190 @@
+/* =====================================================
+   Livraria M&M
+   CSS geral da aplicação
+   Cores: verde #0b3d2e | dourado #f2c230 | creme #f7f5ef
+   ===================================================== */
+
+
+/* ---------- SELETOR POR TAG ---------- */
+
+body {
+    margin: 0;
+    background-color: #f7f5ef;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1c1f1d;
+}
+
+header {
+    background-color: #0b3d2e;
+    color: white;
+    padding: 10px;
+}
+
+footer {
+    background-color: #0b3d2e;
+    color: white;
+    padding: 10px;
+    margin-top: 20px;
+}
+
+h3, h4 {
+    color: #0b3d2e;
+    font-weight: bold;
+}
+
+h4 {
+    font-size: 18px;
+}
+
+table {
+    width: 100%;
+    background-color: white;
+}
+
+td {
+    border: 1px solid #cccccc;
+    padding: 8px;
+}
+
+
+/* ---------- SELETOR POR ID ---------- */
+
+#logotipo {
+    width: 200px;
+}
+
+#usuario {
+    width: 45px;
+}
+
+#menu {
+    background-color: #145c43;
+    margin-bottom: 20px;
+}
+
+#novo {
+    text-align: center;
+}
+
+#senha {
+    background-color: lightyellow;
+    color: black !important;
+}
+
+
+/* ---------- CASCATA ---------- */
+
+header app-barrabusca {
+    margin-top: 5px;
+}
+
+#vitrine .card-img-top {
+    width: 60%;
+    margin-left: 20%;
+}
+
+#cesta img {
+    margin-right: 10px;
+}
+
+footer p {
+    margin: 0;
+}
+
+
+/* ---------- SELETOR POR CLASSE (APELIDO) ---------- */
+
+.janela {
+    background-color: white;
+    border: 1px solid #e3e0d6;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.produto {
+    background-color: white;
+    border: 1px solid #e3e0d6;
+}
+
+.preco {
+    color: #0b3d2e;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.autor {
+    color: gray;
+}
+
+.esgotado {
+    color: gray;
+    font-weight: bold;
+}
+
+/* classe restrita a uma tag */
+p.destaque {
+    color: #0b3d2e;
+    font-weight: bold;
+}
+
+h3.titulo {
+    background-color: #f2c230;
+    color: #0b3d2e;
+    padding: 8px;
+    margin-bottom: 20px;
+}
+
+
+/* ---------- MEDIA QUERIES ---------- */
+
+/* tablet */
+@media screen and (max-width: 768px) {
+    #logotipo {
+        width: 100%;
+    }
+
+    #vitrine .card-img-top {
+        width: 100%;
+        margin-left: 0px;
+    }
+
+    #detalhe .col-6 {
+        width: 100%;
+    }
+
+    #login .col-6 {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+}
+
+/* celular */
+@media screen and (max-width: 420px) and (min-width: 0px) {
+    #vitrine .col-6 {
+        width: 100%;
+    }
+
+    #menu a {
+        font-size: 13px;
+    }
+
+    .preco {
+        font-size: 18px;
+    }
+
+    .janela {
+        padding: 10px;
+    }
+}
+
+/* celular em pé */
+@media screen and (orientation: portrait) {
+    body {
+        margin: 0;
+    }
+
+    .janela {
+        width: 100%;
+        margin-left: 0px;
+    }
+}

@@ -1,0 +1,30 @@
+<h3 class="titulo">Pesquisa por: {{busca}}</h3>
+
+<p class="alert alert-warning" *ngIf="mensagem">{{mensagem}} <a href="vitrine">Ver todos os livros</a></p>
+
+<div id="vitrine" class="row g-3">
+    <div class="col-6" *ngFor="let obj of lista">
+        <div class="card produto">
+            <img src="{{obj.codigo}}.jpg" class="card-img-top" alt="{{obj.nome}}" (click)="mostrarDetalhe(obj)">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-6">
+                        <h4 class="card-title">{{obj.nome}}</h4>
+                        <p class="autor"><i>{{obj.autor}}</i></p>
+                        <div class="card-text" *ngIf="obj.valorPromo > 0">
+                            <s>{{obj.valor | currency:'BRL'}}</s><br>
+                            <span class="preco">{{obj.valorPromo | currency:'BRL'}}</span>
+                        </div>
+                        <div class="card-text" *ngIf="obj.valorPromo == 0">
+                            <span class="preco">{{obj.valor | currency:'BRL'}}</span>
+                        </div>
+                    </div>
+                    <div class="col-6 text-end">
+                        <button class="btn btn-success" *ngIf="obj.estoque > 0" (click)="adicionarCesta(obj)">Comprar</button>
+                        <p class="esgotado" *ngIf="obj.estoque == 0">Esgotado</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

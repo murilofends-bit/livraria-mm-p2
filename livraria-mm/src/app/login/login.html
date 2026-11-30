@@ -1,0 +1,32 @@
+<div class="janela">
+<div id="login" class="row">
+    <!-- já tenho cadastro -->
+    <div class="col-6">
+        <h3>Já tenho cadastro</h3>
+        <!-- P2: (submit) só acontece se os campos estiverem certos; aí confere o login na API -->
+        <!-- NOVO: a classe was-validated só entra depois de clicar no botão -->
+        <div class="alert alert-danger" *ngIf="mensagem">{{mensagem}}</div>
+        <form [class.was-validated]="validado" (submit)="$event.preventDefault(); entrar(txtEmail.value, txtSenha.value)">
+            <label class="form-label">email:</label>
+            <input type="email" id="email" #txtEmail class="form-control" placeholder="digite seu email" required>
+            <div class="invalid-feedback">Informe um e-mail válido!</div>
+            <br>
+            <label class="form-label">senha:</label>
+            <input type="password" id="senha" #txtSenha class="form-control" placeholder="digite sua senha" required>
+            <div class="invalid-feedback">Informe a sua senha!</div>
+            <br>
+            <div class="text-end">
+                <button class="btn btn-success w-50" (click)="validado = true">Entrar</button>
+            </div>
+            <a href="reenvio">Esqueci minha senha</a>
+        </form>
+    </div>
+
+    <!-- ainda não tenho cadastro -->
+    <div class="col-6" id="novo">
+        <h3>Ainda não tenho cadastro</h3>
+        <br>
+        <a href="cadastro" class="btn btn-outline-success w-50">Clique aqui</a>
+    </div>
+</div>
+</div>

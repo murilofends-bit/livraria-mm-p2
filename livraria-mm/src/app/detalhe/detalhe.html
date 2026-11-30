@@ -1,0 +1,40 @@
+<div class="alert alert-warning" *ngIf="mensagem">{{mensagem}}</div>
+
+<div class="janela" *ngIf="mensagem == ''">
+<div id="detalhe" class="row">
+    <!-- foto -->
+    <div class="col-6">
+        <img src="{{obj.codigo}}.jpg" class="card-img-top" alt="{{obj.nome}}">
+    </div>
+
+    <!-- nome do produto e detalhes -->
+    <div class="col-6">
+        <h3>{{obj.nome}}</h3>
+        <p class="autor"><i>{{obj.autor}}</i></p>
+        <p>{{obj.descritivo}}</p>
+
+        <div *ngIf="obj.valorPromo > 0">
+            de: <s>{{obj.valor | currency:'BRL'}}</s><br>
+            por: <span class="preco">{{obj.valorPromo | currency:'BRL'}}</span>
+        </div>
+        <div *ngIf="obj.valorPromo == 0">
+            por: <span class="preco">{{obj.valor | currency:'BRL'}}</span>
+        </div>
+        <br>
+
+        <p class="destaque">Ficha técnica</p>
+        <table>
+            <tr><td><b>Título</b></td><td>{{obj.nome}}</td></tr>
+            <tr><td><b>Autor</b></td><td>{{obj.autor}}</td></tr>
+            <tr><td><b>Código</b></td><td>{{obj.codigo}}</td></tr>
+            <tr><td><b>Estoque</b></td><td>{{obj.estoque}} unidades</td></tr>
+        </table>
+        <br>
+
+        <div class="text-end">
+            <p class="esgotado" *ngIf="obj.estoque == 0">Esgotado</p>
+            <button class="btn btn-success w-50" *ngIf="obj.estoque > 0" (click)="adicionarCesta(obj)">Comprar</button>
+        </div>
+    </div>
+</div>
+</div>

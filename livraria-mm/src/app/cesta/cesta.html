@@ -1,0 +1,37 @@
+<h3 class="titulo">Cesta</h3>
+
+<p class="alert alert-warning" *ngIf="mensagem">{{mensagem}} <a href="vitrine">Ver livros</a></p>
+
+<div id="cesta" class="janela" *ngIf="itens.length > 0">
+    <table>
+        <tr>
+            <td><b>Item</b></td>
+            <td><b>Qtd</b></td>
+            <td class="text-end"><b>Valor</b></td>
+        </tr>
+        <tr *ngFor="let item of itens">
+            <td>
+                <img src="{{item.produto.codigo}}.jpg" width="60px" alt="{{item.produto.nome}}">
+                <b>{{item.produto.nome}}</b> - {{item.produto.autor}}<br>
+                {{item.produto.descritivo}}<br>
+                Valor unitário: {{item.valorUnitario | currency:'BRL'}}
+            </td>
+            <td>{{item.quantidade}}x</td>
+            <td class="text-end">{{item.valorTotal | currency:'BRL'}}</td>
+        </tr>
+        <tr>
+            <td><b>Total</b></td>
+            <td></td>
+            <td class="text-end"><span class="preco">{{total | currency:'BRL'}}</span></td>
+        </tr>
+    </table>
+    <br>
+    <div class="row">
+        <div class="col-6">
+            <button type="button" class="btn btn-danger w-75" (click)="limparCesta()">Limpar cesta</button>
+        </div>
+        <div class="col-6 text-end">
+            <a href="pedido" class="btn btn-success w-75">Finalizar</a>
+        </div>
+    </div>
+</div>

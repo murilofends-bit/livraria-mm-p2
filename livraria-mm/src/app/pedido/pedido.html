@@ -1,0 +1,74 @@
+<h3 class="titulo">Finalizar pedido</h3>
+
+<div class="alert alert-success" *ngIf="sucesso">
+    <strong>Pedido confirmado!</strong> {{resposta}} Obrigado pela compra.
+    <a href="vitrine">Voltar para a loja</a>
+</div>
+
+<p class="alert alert-warning" *ngIf="mensagem">{{mensagem}}</p>
+<p class="alert alert-danger" *ngIf="erro">{{erro}} <a href="cesta">Voltar para a cesta</a></p>
+
+<div *ngIf="itens.length > 0 && !sucesso">
+    <!-- resumo do pedido -->
+    <div class="janela">
+        <p class="destaque">Resumo do pedido</p>
+        <table>
+            <tr>
+                <td><b>Livro</b></td>
+                <td><b>Quantidade</b></td>
+                <td><b>Valor total</b></td>
+            </tr>
+            <tr *ngFor="let item of itens">
+                <td>{{item.produto.nome}}</td>
+                <td>{{item.quantidade}}</td>
+                <td>{{item.valorTotal | currency:'BRL'}}</td>
+            </tr>
+            <tr>
+                <td><b>Total</b></td>
+                <td></td>
+                <td><b>{{total | currency:'BRL'}}</b></td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- endereço e pagamento -->
+    <!-- P2: (submit) só acontece se todos os campos estiverem certos; aí grava o pedido na API -->
+    <!-- NOVO: a classe was-validated só entra depois de clicar no botão -->
+    <form class="janela" [class.was-validated]="validado"
+          (submit)="$event.preventDefault(); finalizar(txtCep.value, txtEndereco.value, txtCidade.value, selEstado.value, pix.checked, cartao.checked)">
+        <p class="destaque">Endereço de entrega</p>
+
+        <label class="form-label">CEP:</label>
+        <input type="text" id="txtCep" #txtCep (input)="txtCep.value = mascaraCep(txtCep.value)" inputmode="numeric" maxlength="9" class="form-control" placeholder="00000-000" pattern="[0-9]{5}-[0-9]{3}" required>
+        <div class="invalid-feedback">Digite os 8 números do CEP!</div>
+
+        <label class="form-label">Endereço:</label>
+        <input type="text" id="txtEndereco" #txtEndereco class="form-control" placeholder="rua e número" required>
+        <div class="invalid-feedback">Preencha esse campo!</div>
+
+        <label class="form-label">Cidade:</label>
+        <input type="text" id="txtCidade" #txtCidade class="form-control" placeholder="cidade" required>
+        <div class="invalid-feedback">Preencha esse campo!</div>
+
+        <label class="form-label">Estado:</label>
+        <select id="selEstado" #selEstado class="form-control" required>
+            <option value="">selecione</option>
+            <option value="SP">São Paulo</option>
+            <option value="RJ">Rio de Janeiro</option>
+            <option value="MG">Minas Gerais</option>
+            <option value="PR">Paraná</option>
+            <option value="RS">Rio Grande do Sul</option>
+            <option value="OU">Outro</option>
+        </select>
+        <div class="invalid-feedback">Selecione o estado!</div>
+
+        <br>
+        <p class="destaque">Forma de pagamento</p>
+        <input type="radio" id="pix" #pix name="pagamento" required> Pix<br>
+        <input type="radio" id="cartao" #cartao name="pagamento" required> Cartão de crédito<br>
+        <input type="radio" id="boleto" name="pagamento" required> Boleto<br>
+        <br>
+        <button class="btn btn-success w-50" (click)="validado = true">Confirmar pedido</button>
+        <a href="cesta" class="btn btn-secondary">Voltar para a cesta</a>
+    </form>
+</div>
